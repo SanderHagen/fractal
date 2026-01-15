@@ -1,14 +1,16 @@
-<?php namespace League\Fractal\Test\Stub\Transformer;
+<?php
+
+namespace League\Fractal\Test\Stub\Transformer;
 
 use League\Fractal\TransformerAbstract;
 
 class NullIncludeBookTransformer extends TransformerAbstract
 {
-    protected $defaultIncludes = [
+    protected array $defaultIncludes = [
         'author',
     ];
 
-    public function transform()
+    public function transform(): array
     {
         return ['a' => 'b'];
     }

@@ -1,5 +1,8 @@
-<?php namespace League\Fractal\Test;
+<?php
 
+namespace League\Fractal\Test;
+
+use InvalidArgumentException;
 use League\Fractal\Manager;
 use League\Fractal\ParamBag;
 use League\Fractal\Resource\Collection;
@@ -17,23 +20,19 @@ class ManagerTest extends TestCase
         $this->assertInstanceOf(get_class($manager), $manager->parseIncludes(['foo']));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage The parseIncludes() method expects a string or an array. NULL given
-     */
     public function testInvalidParseInclude()
     {
+        $this->expectExceptionObject(new InvalidArgumentException('The parseIncludes() method expects a string or an array. NULL given'));
+
         $manager = new Manager();
 
         $manager->parseIncludes(null);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage The parseIncludes() method expects a string or an array. integer given
-     */
     public function testIceTParseInclude()
     {
+        $this->expectExceptionObject(new InvalidArgumentException('The parseIncludes() method expects a string or an array. integer given'));
+
         $manager = new Manager();
 
         $manager->parseIncludes(99);
@@ -99,23 +98,19 @@ class ManagerTest extends TestCase
         $this->assertInstanceOf(get_class($manager), $manager->parseExcludes(['foo']));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage The parseExcludes() method expects a string or an array. NULL given
-     */
     public function testInvalidParseExclude()
     {
+        $this->expectExceptionObject(new InvalidArgumentException('The parseExcludes() method expects a string or an array. NULL given'));
+
         $manager = new Manager();
 
         $manager->parseExcludes(null);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage The parseExcludes() method expects a string or an array. integer given
-     */
     public function testIceTParseExclude()
     {
+        $this->expectExceptionObject(new InvalidArgumentException('The parseExcludes() method expects a string or an array. integer given'));
+
         $manager = new Manager();
 
         $manager->parseExcludes(99);
@@ -163,7 +158,7 @@ class ManagerTest extends TestCase
                 'a.b.c.d.e.f.g.h.i',
                 'a.b.c.d.e.f.g.h.i.j',
             ],
-            $manager->getRequestedIncludes()
+            $manager->getRequestedIncludes(),
         );
 
         $manager->parseIncludes('a:limit(5|1).b.c.d.e.f.g.h.i.j.NEVER');
@@ -181,7 +176,7 @@ class ManagerTest extends TestCase
                 'a.b.c.d.e.f.g.h.i',
                 'a.b.c.d.e.f.g.h.i.j',
             ],
-            $manager->getRequestedIncludes()
+            $manager->getRequestedIncludes(),
         );
 
         // Try setting to 3 and see what happens
@@ -194,7 +189,7 @@ class ManagerTest extends TestCase
                 'a.b',
                 'a.b.c',
             ],
-            $manager->getRequestedIncludes()
+            $manager->getRequestedIncludes(),
         );
 
         $manager->parseIncludes('a:limit(5|1).b.c.NEVER');
@@ -205,7 +200,7 @@ class ManagerTest extends TestCase
                 'a.b',
                 'a.b.c',
             ],
-            $manager->getRequestedIncludes()
+            $manager->getRequestedIncludes(),
         );
     }
 
@@ -247,12 +242,12 @@ class ManagerTest extends TestCase
 
         $fields = [
             'articles' => 'title,body',
-            'people' => 'name'
+            'people' => 'name',
         ];
 
         $expectedFieldset = [
             'articles' => ['title' , 'body'],
-            'people' => ['name']
+            'people' => ['name'],
         ];
 
         $manager->parseFieldsets($fields);
@@ -276,7 +271,7 @@ class ManagerTest extends TestCase
         $this->assertSame(null, $manager->getFieldset('inexistent'));
     }
 
-    public function tearDown()
+    public function tearDown(): void
     {
         Mockery::close();
     }

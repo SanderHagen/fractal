@@ -1,4 +1,5 @@
 <?php
+
 namespace League\Fractal\Test\Pagination;
 
 use League\Fractal\Pagination\ZendFrameworkPaginatorAdapter;
@@ -7,6 +8,12 @@ use PHPUnit\Framework\TestCase;
 
 class ZendFrameworkPaginatorAdapterTest extends TestCase
 {
+    public static function setUpBeforeClass(): void
+    {
+        class_alias(\Laminas\Paginator\Adapter\ArrayAdapter::class, \Zend\Paginator\Adapter\ArrayAdapter::class);
+        class_alias(\Laminas\Paginator\Paginator::class, \Zend\Paginator\Paginator::class);
+    }
+
     public function testPaginationAdapter()
     {
         $items = [
@@ -32,7 +39,7 @@ class ZendFrameworkPaginatorAdapterTest extends TestCase
         $paginator->shouldReceive('getItemCountPerPage')->andReturn($perPage);
 
         $adapter = new ZendFrameworkPaginatorAdapter($paginator, function ($page) {
-            return 'http://example.com/foo?page='.$page;
+            return 'http://example.com/foo?page=' . $page;
         });
 
         $this->assertInstanceOf('League\Fractal\Pagination\PaginatorInterface', $adapter);
@@ -46,7 +53,7 @@ class ZendFrameworkPaginatorAdapterTest extends TestCase
         $this->assertSame('http://example.com/foo?page=3', $adapter->getUrl(3));
     }
 
-    public function tearDown()
+    public function tearDown(): void
     {
         Mockery::close();
     }
